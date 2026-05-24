@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dent.edu – Online Courses & Workshops</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: #f8fafc;
+      color: #0f172a;
+      line-height: 1.6;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 2rem;
+    }
+
+    /* Nav */
+    nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.2rem 2rem;
+      background: white;
+      border-bottom: 1px solid #e2e8f0;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .nav-logo img {
+      height: 44px;
+      width: auto;
+    }
+
+    .nav-logo span {
+      font-size: 1.3rem;
+      font-weight: 800;
+      color: #0f172a;
+      letter-spacing: -0.5px;
+    }
+
+    .nav-logo span em {
+      font-style: normal;
+      color: #2563eb;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 2rem;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: #475569;
+      font-weight: 500;
+      font-size: 0.95rem;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: #2563eb;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 0.7rem 1.5rem;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      text-decoration: none;
+      transition: all 0.2s;
+      cursor: pointer;
+      border: none;
+    }
+
+    .btn-primary {
+      background: #2563eb;
+      color: white;
+    }
+
+    .btn-primary:hover {
+      background: #1d4ed8;
+      transform: translateY(-1px);
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.35);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: #2563eb;
+      border: 2px solid #2563eb;
+    }
+
+    .btn-outline:hover {
+      background: #2563eb;
+      color: white;
+    }
+
+    .btn-white {
+      background: white;
+      color: #2563eb;
+    }
+
+    .btn-white:hover {
+      background: #f1f5f9;
+      transform: translateY(-1px);
+    }
+
+    /* Hero */
+    .hero {
+      padding: 5rem 2rem 6rem;
+      text-align: center;
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a5f 50%, #1e40af 100%);
+      color: white;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: radial-gradient(circle at 30% 50%, rgba(37, 99, 235, 0.15) 0%, transparent 50%),
+                  radial-gradient(circle at 70% 50%, rgba(99, 102, 241, 0.1) 0%, transparent 50%);
+      pointer-events: none;
+    }
+
+    .hero * {
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: rgba(255,255,255,0.1);
+      backdrop-filter: blur(4px);
+      padding: 0.4rem 1.2rem;
+      border-radius: 100px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      margin-bottom: 1.5rem;
+      border: 1px solid rgba(255,255,255,0.15);
+    }
+
+    .hero h1 {
+      font-size: 3.2rem;
+      font-weight: 800;
+      letter-spacing: -1px;
+      line-height: 1.15;
+      max-width: 700px;
+      margin: 0 auto 1rem;
+    }
+
+    .hero h1 span {
+      color: #60a5fa;
+    }
+
+    .hero p {
+      font-size: 1.2rem;
+      color: #cbd5e1;
+      max-width: 550px;
+      margin: 0 auto 2rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .hero-stats {
+      display: flex;
+      justify-content: center;
+      gap: 3rem;
+      margin-top: 3.5rem;
+      flex-wrap: wrap;
+    }
+
+    .hero-stat h3 {
+      font-size: 2rem;
+      font-weight: 800;
+      color: white;
+    }
+
+    .hero-stat p {
+      font-size: 0.9rem;
+      color: #94a3b8;
+      margin: 0;
+    }
+
+    /* Section */
+    section {
+      padding: 4rem 0;
+    }
+
+    .section-label {
+      display: inline-block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: #2563eb;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      margin-bottom: 0.5rem;
+    }
+
+    .section-title {
+      font-size: 2.2rem;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      margin-bottom: 0.75rem;
+      color: #0f172a;
+    }
+
+    .section-sub {
+      color: #64748b;
+      max-width: 600px;
+      font-size: 1.05rem;
+    }
+
+    /* Courses */
+    .courses-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 1.5rem;
+      margin-top: 2.5rem;
+    }
+
+    .course-card {
+      background: white;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.06), 0 1px 2px rgba(0,0,0,0.04);
+      transition: all 0.3s;
+      border: 1px solid #e2e8f0;
+    }
+
+    .course-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 24px rgba(0,0,0,0.1);
+    }
+
+    .course-card img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+    }
+
+    .course-body {
+      padding: 1.25rem 1.5rem 1.5rem;
+    }
+
+    .course-meta {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      font-size: 0.85rem;
+      color: #64748b;
+      margin-bottom: 0.75rem;
+    }
+
+    .course-meta .tag {
+      background: #eff6ff;
+      color: #2563eb;
+      padding: 0.2rem 0.75rem;
+      border-radius: 100px;
+      font-weight: 600;
+      font-size: 0.8rem;
+    }
+
+    .course-body h3 {
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+      color: #0f172a;
+    }
+
+    .course-body p {
+      font-size: 0.95rem;
+      color: #64748b;
+      margin-bottom: 1.25rem;
+    }
+
+    .course-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .course-footer .price {
+      font-weight: 700;
+      font-size: 1.1rem;
+      color: #0f172a;
+    }
+
+    .course-footer .price small {
+      font-weight: 400;
+      font-size: 0.85rem;
+      color: #94a3b8;
+      text-decoration: line-through;
+      margin-left: 0.5rem;
+    }
+
+    .btn-sm {
+      padding: 0.5rem 1.2rem;
+      font-size: 0.85rem;
+    }
+
+    /* Featured image section */
+    .featured-img {
+      width: 100%;
+      max-height: 400px;
+      object-fit: cover;
+      border-radius: 16px;
+      margin-top: 2rem;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+    }
+
+    /* About */
+    .about-wrap {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      align-items: center;
+    }
+
+    .about-wrap img {
+      width: 100%;
+      border-radius: 16px;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+    }
+
+    .about-text h2 {
+      font-size: 2rem;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      margin-bottom: 1rem;
+    }
+
+    .about-text p {
+      color: #475569;
+      margin-bottom: 1rem;
+    }
+
+    .about-text ul {
+      list-style: none;
+      margin-top: 1.5rem;
+    }
+
+    .about-text ul li {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 0.75rem;
+      font-weight: 500;
+    }
+
+    .about-text ul li::before {
+      content: '✓';
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      background: #2563eb;
+      color: white;
+      border-radius: 50%;
+      font-size: 0.8rem;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    /* Contact */
+    .contact-section {
+      background: white;
+      border-radius: 16px;
+      padding: 3rem;
+      text-align: center;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+      border: 1px solid #e2e8f0;
+    }
+
+    .contact-section h2 {
+      font-size: 2rem;
+      font-weight: 800;
+      margin-bottom: 0.5rem;
+    }
+
+    .contact-section p {
+      color: #64748b;
+      margin-bottom: 1.5rem;
+    }
+
+    .contact-phone {
+      font-size: 2.2rem;
+      font-weight: 800;
+      color: #0f172a;
+      text-decoration: none;
+      letter-spacing: -0.5px;
+    }
+
+    .contact-phone:hover {
+      color: #2563eb;
+    }
+
+    .contact-whatsapp {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin-top: 1rem;
+      background: #25d366;
+      color: white;
+      padding: 0.75rem 2rem;
+      border-radius: 8px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.2s;
+    }
+
+    .contact-whatsapp:hover {
+      background: #1ebe5a;
+      transform: translateY(-1px);
+      box-shadow: 0 4px 12px rgba(37, 211, 102, 0.35);
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 2rem;
+      color: #94a3b8;
+      font-size: 0.9rem;
+      border-top: 1px solid #e2e8f0;
+      margin-top: 2rem;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .hero h1 { font-size: 2rem; }
+      .about-wrap { grid-template-columns: 1fr; }
+      .hero-stats { gap: 1.5rem; }
+      .hero-stat h3 { font-size: 1.5rem; }
+      .contact-phone { font-size: 1.6rem; }
+      .section-title { font-size: 1.6rem; }
+      .contact-section { padding: 2rem 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <div class="nav-logo">
+      <img src="assets/logo.jpeg" alt="Dent.edu">
+      <span><em>Dent</em>.edu</span>
+    </div>
+    <div class="nav-links">
+      <a href="#courses">Courses</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+      <a href="#contact" class="btn btn-primary btn-sm">Enroll Now</a>
+    </div>
+  </nav>
+
+  <section class="hero">
+    <div class="hero-badge">Live &amp; Recorded Sessions</div>
+    <h1>Master Modern Dentistry with <span>Expert-Led Courses</span></h1>
+    <p>Hands-on workshops, live webinars, and on-demand courses designed for practicing dentists and students.</p>
+    <div class="hero-actions">
+      <a href="#courses" class="btn btn-white">Browse Courses</a>
+      <a href="#contact" class="btn btn-outline" style="border-color:white;color:white;">Get in Touch</a>
+    </div>
+    <div class="hero-stats">
+      <div class="hero-stat">
+        <h3>24+</h3>
+        <p>Workshops</p>
+      </div>
+      <div class="hero-stat">
+        <h3>1,200+</h3>
+        <p>Students</p>
+      </div>
+      <div class="hero-stat">
+        <h3>4.9★</h3>
+        <p>Avg Rating</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="courses">
+    <div class="container">
+      <span class="section-label">Our Programs</span>
+      <h2 class="section-title">Workshops &amp; Online Courses</h2>
+      <p class="section-sub">Practical, hands-on training from industry experts to advance your clinical skills.</p>
+
+      <div class="courses-grid">
+        <div class="course-card">
+          <img src="assets/WhatsApp%20Image%202026-05-23%20at%2015.11.43.jpeg" alt="Workshop">
+          <div class="course-body">
+            <div class="course-meta">
+              <span class="tag">Live</span>
+              <span>Jun 15, 2026</span>
+            </div>
+            <h3>Advanced Endodontics Workshop</h3>
+            <p>Master rotary endodontics with hands-on simulation and case-based discussions.</p>
+            <div class="course-footer">
+              <span class="price">₹2,499 <small>₹4,999</small></span>
+              <a href="#contact" class="btn btn-primary btn-sm">Register</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="course-card">
+          <img src="assets/WhatsApp%20Image%202026-05-23%20at%2015.12.38%20(1).jpeg" alt="Webinar">
+          <div class="course-body">
+            <div class="course-meta">
+              <span class="tag">Webinar</span>
+              <span>Jul 2, 2026</span>
+            </div>
+            <h3>Digital Smile Design Masterclass</h3>
+            <p>Learn DSD workflow from planning to execution using modern digital tools.</p>
+            <div class="course-footer">
+              <span class="price">Free</span>
+              <a href="#contact" class="btn btn-primary btn-sm">Join Free</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="course-card">
+          <img src="assets/WhatsApp%20Image%202026-05-23%20at%2015.12.38%20(2).jpeg" alt="Course">
+          <div class="course-body">
+            <div class="course-meta">
+              <span class="tag">Recorded</span>
+              <span>Self-Paced</span>
+            </div>
+            <h3>Implantology Foundation Course</h3>
+            <p>Comprehensive introduction to dental implants — surgical &amp; prosthetic phases.</p>
+            <div class="course-footer">
+              <span class="price">₹3,999 <small>₹7,999</small></span>
+              <a href="#contact" class="btn btn-primary btn-sm">Enroll</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="course-card">
+          <img src="assets/WhatsApp%20Image%202026-05-23%20at%2015.12.38.jpeg" alt="Seminar">
+          <div class="course-body">
+            <div class="course-meta">
+              <span class="tag">Live</span>
+              <span>Aug 10, 2026</span>
+            </div>
+            <h3>Pediatric Dentistry: Modern Approaches</h3>
+            <p>Behavior management, minimally invasive techniques, and sedation protocols.</p>
+            <div class="course-footer">
+              <span class="price">₹1,999 <small>₹3,499</small></span>
+              <a href="#contact" class="btn btn-primary btn-sm">Register</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="course-card">
+          <img src="assets/WhatsApp%20Image%202026-05-23%20at%2015.12.39.jpeg" alt="Training">
+          <div class="course-body">
+            <div class="course-meta">
+              <span class="tag">Webinar</span>
+              <span>Sep 5, 2026</span>
+            </div>
+            <h3>Laser Dentistry: Theory &amp; Practice</h3>
+            <p>Understanding laser physics, tissue interaction, and clinical applications.</p>
+            <div class="course-footer">
+              <span class="price">₹1,499 <small>₹2,999</small></span>
+              <a href="#contact" class="btn btn-primary btn-sm">Join</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="course-card">
+          <img src="assets/WhatsApp%20Image%202026-05-23%20at%2015.13.40.jpeg" alt="Conference">
+          <div class="course-body">
+            <div class="course-meta">
+              <span class="tag">Conference</span>
+              <span>Oct 18, 2026</span>
+            </div>
+            <h3>Annual Dental Symposium 2026</h3>
+            <p>Multi-track conference with keynotes, panels, and networking opportunities.</p>
+            <div class="course-footer">
+              <span class="price">₹4,999</span>
+              <a href="#contact" class="btn btn-primary btn-sm">Book Now</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="container about-wrap">
+      <img src="assets/WhatsApp%20Image%202026-05-23%20at%2015.13.40.jpeg" alt="Dent.edu">
+      <div class="about-text">
+        <span class="section-label">Why Dent.edu</span>
+        <h2>Empowering Dentists Through Education</h2>
+        <p>Dent.edu is India's fastest-growing platform for dental professionals. We bring you live workshops, on-demand courses, and expert webinars designed to bridge the gap between academia and clinical practice.</p>
+        <ul>
+          <li>Learn from experienced practitioners</li>
+          <li>Hands-on workshops with live demos</li>
+          <li>Certificates upon completion</li>
+          <li>Lifetime access to course materials</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="container contact-section">
+      <span class="section-label">Get in Touch</span>
+      <h2>Ready to Level Up Your Skills?</h2>
+      <p>Call or WhatsApp us to register for any course or workshop.</p>
+      <a href="tel:+9162832523096" class="contact-phone">+91 62832 523096</a><br>
+      <a href="https://wa.me/9162832523096" class="contact-whatsapp" target="_blank">
+        Chat on WhatsApp
+      </a>
+    </div>
+  </section>
+
+  <footer>
+    &copy; 2026 Dent.edu — All rights reserved.
+  </footer>
+</body>
+</html>
